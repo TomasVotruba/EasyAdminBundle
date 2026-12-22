@@ -73,7 +73,7 @@ final class FilterFactoryTest extends TestCase
 
         $this->assertCount(1, $result);
         $filter = $result->get($propertyName);
-        $this->assertNotNull($filter);
+        $this->assertInstanceOf(FilterDto::class, $filter);
         $this->assertSame($propertyName, $filter->getProperty());
         $this->assertSame($expectedFilterFqcn, $filter->getFqcn());
     }
@@ -144,9 +144,9 @@ final class FilterFactoryTest extends TestCase
         $result = $this->filterFactory->create($filterConfig, $fields, $entityDto);
 
         $this->assertCount(3, $result);
-        $this->assertNotNull($result->get('name'));
-        $this->assertNotNull($result->get('isActive'));
-        $this->assertNotNull($result->get('createdAt'));
+        $this->assertInstanceOf(FilterDto::class, $result->get('name'));
+        $this->assertInstanceOf(FilterDto::class, $result->get('isActive'));
+        $this->assertInstanceOf(FilterDto::class, $result->get('createdAt'));
     }
 
     public function testCreateAppliesConfigurators(): void
@@ -252,7 +252,7 @@ final class FilterFactoryTest extends TestCase
             // properties of the root entity resolve to that same entity and property name
             $associationResolver = $this->createStub(NestedAssociationResolverInterface::class);
             $associationResolver->method('resolveNestedAssociations')->willReturnCallback(
-                static fn ($queryBuilder, EntityDto $entityDto, string $propertyName): ResolvedPropertyDto => new ResolvedPropertyDto($entityDto, null, $propertyName)
+                static fn (?\Doctrine\ORM\QueryBuilder $queryBuilder, EntityDto $entityDto, string $propertyName): ResolvedPropertyDto => new ResolvedPropertyDto($entityDto, null, $propertyName)
             );
         }
 
