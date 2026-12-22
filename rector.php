@@ -41,7 +41,6 @@ use Rector\TypeDeclarationDocblocks\Rector\Class_\DocblockVarArrayFromPropertyDe
 use Rector\TypeDeclarationDocblocks\Rector\Property\MergePhpstanDocTagIntoNativeRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
 use Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector;
-use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -76,7 +75,6 @@ return RectorConfig::configure()
         RemoveArgumentFromDefaultParentCallRector::class,
         RemoveUnusedVariableInCatchRector::class,
         RepeatedOrEqualToInArrayRector::class,
-        SafeDeclareStrictTypesRector::class,
         SimplifyDeMorganBinaryRector::class,
         SimplifyQuoteEscapeRector::class,
         SimplifyUselessVariableRector::class,
