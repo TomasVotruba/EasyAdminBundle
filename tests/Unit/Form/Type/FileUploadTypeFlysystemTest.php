@@ -35,6 +35,9 @@ final class FileUploadTypeFlysystemTest extends TypeTestCase
         }
     }
 
+    /**
+     * @return \Symfony\Component\Form\FormExtensionInterface[]
+     */
     protected function getExtensions(?ViolationMapperInterface $violationMapper = null): array
     {
         $type = new FileUploadType($this->projectDir, new Filesystem());
