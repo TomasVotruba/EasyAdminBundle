@@ -91,6 +91,10 @@ return RectorConfig::configure()
         WrapVariableVariableNameInCurlyBracesRector::class,
     ])
     ->withSkip([
+        // the security listener would turn the previous AccessDeniedException into a 403 response
+        ThrowWithPreviousExceptionRector::class => [
+            __DIR__.'/src/Controller/AbstractCrudController.php',
+        ],
         // these would only add "mixed" or "null" types
         AddArrowFunctionReturnTypeRector::class => [
             __DIR__.'/src/Filter/EntityFilter.php',
