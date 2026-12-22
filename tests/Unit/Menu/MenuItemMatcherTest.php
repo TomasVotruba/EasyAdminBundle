@@ -279,7 +279,7 @@ final class MenuItemMatcherTest extends KernelTestCase
     }
 
     /**
-     * @return \EasyCorp\Bundle\EasyAdminBundle\Dto\MenuItemDto[]
+     * @return MenuItemDto[]
      */
     private function getComplexMenuItemsWithPrettyUrls(AdminUrlGenerator $adminUrlGenerator): array
     {

@@ -330,8 +330,7 @@ class CrudTestUrlGenerationTraitTestClass
 
     public function __construct(
         protected AdminUrlGeneratorInterface $adminUrlGenerator,
-    )
-    {
+    ) {
     }
 
     protected function getControllerFqcn(): string

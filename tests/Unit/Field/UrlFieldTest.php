@@ -224,7 +224,7 @@ final class UrlFieldTest extends AbstractFieldTestCase
         $constraints = $fieldDto->getFormTypeOption('constraints');
         self::assertIsArray($constraints);
         self::assertCount(2, $constraints);
-        $this->assertArrayHasKey(0, $constraints, 'Existing keys are: ' . implode(', ', array_keys($constraints)));
+        $this->assertArrayHasKey(0, $constraints, 'Existing keys are: '.implode(', ', array_keys($constraints)));
         self::assertSame($existingConstraint, $constraints[0]);
         self::assertInstanceOf(Url::class, $constraints[1]);
         self::assertSame(['ftp', 'sftp'], $constraints[1]->protocols);
@@ -314,7 +314,7 @@ final class UrlFieldTest extends AbstractFieldTestCase
 
         $constraints = $fieldDto->getFormTypeOption('constraints');
         self::assertCount(1, $constraints);
-        $this->assertArrayHasKey(0, $constraints, 'Existing keys are: ' . implode(', ', array_keys($constraints)));
+        $this->assertArrayHasKey(0, $constraints, 'Existing keys are: '.implode(', ', array_keys($constraints)));
         self::assertSame($existingConstraint, $constraints[0]);
     }
 
