@@ -81,7 +81,7 @@ return RectorConfig::configure()
 
         // the test apps run on older Symfony versions in CI
         RemoveAlwaysTrueIfConditionRector::class => [
-            __DIR__.'/tests/Functional/Apps/*/config',
+            __DIR__.'/tests/Functional/Apps/*/config/packages/framework.php',
         ],
         // the controller resolver returns these as [$controller, 'index'] callables
         RemoveEmptyClassMethodRector::class => [
